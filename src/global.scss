@@ -35,3 +35,59 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+@import "./global/components.scss";
+
+/* Personalización de la alerta del selector */
+ion-alert.selector-figura-alert {
+  --background: #ffffff;
+  --backdrop-opacity: 0.35;
+  --color: #222222;
+}
+
+/* Fondo de la ventana */
+ion-alert.selector-figura-alert .alert-wrapper {
+  background: #ffffff;
+}
+
+/* Encabezado */
+ion-alert.selector-figura-alert .alert-title {
+  color: #222222;
+}
+
+/* Opciones */
+ion-alert.selector-figura-alert .alert-radio-label {
+  color: #555555;
+}
+
+/* Botones Cancelar y OK */
+ion-alert.selector-figura-alert .alert-button {
+  color: #3880ff;
+}
+
+/* Opciones del selector */
+ion-alert.selector-figura-alert .alert-radio-button {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 4px 0;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Evitar desbordamiento horizontal */
+ion-alert.selector-figura-alert .alert-radio-group {
+  overflow-x: hidden;
+}
+
+/* Opción seleccionada */
+ion-alert.selector-figura-alert
+.alert-radio-button[aria-checked="true"] {
+  background: #e8f0ff;
+  box-shadow: 0 2px 6px rgba(56, 128, 255, 0.25);
+}
+
+/* Texto de la opción seleccionada */
+ion-alert.selector-figura-alert
+.alert-radio-button[aria-checked="true"] .alert-radio-label {
+  color: #245db5;
+  font-weight: 600;
+}

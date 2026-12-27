@@ -1,0 +1,57 @@
+<!-- Card 1: información de la figura -->
+<ion-card class="figura-card">
+  <ion-card-header>
+    <ion-card-title>Círculo</ion-card-title>
+
+    <ion-text color="medium">
+      <p class="subtitulo">Perímetro</p>
+    </ion-text>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>El perímetro de un círculo es la longitud de la línea que forma su borde.</p>
+
+    <div class="explicacion">
+      <strong>Donde:</strong>
+
+      <p>
+        <strong>P:</strong> perímetro
+        <br />
+        <strong>r:</strong> radio del círculo
+        <br />
+        <strong>π:</strong> 3,1416
+      </p>
+    </div>
+
+    <ion-img src="assets/img/circulo.png" alt="Diagrama del círculo con su radio y perímetro"> </ion-img>
+
+    <p class="formula">P = 2πr</p>
+  </ion-card-content>
+</ion-card>
+
+<!-- Card 2: calculadora -->
+<ion-card class="calculadora-card">
+  <ion-card-header>
+    <ion-card-title>Calcular perímetro</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <ion-item class="campo-calculo" lines="none">
+      <ion-label position="stacked">Radio (cm)</ion-label>
+
+      <ion-input type="number" [(ngModel)]="radio" min="0" placeholder="Ingresa el radio"> </ion-input>
+    </ion-item>
+
+    <ion-button class="boton-calcular" expand="block" (click)="calcularPerimetro()"> Calcular el perímetro </ion-button>
+
+    <!-- Resultado -->
+    <ion-text color="success" *ngIf="resultado !== null">
+      <p class="resultado">El perímetro es {{ resultado | number: '1.2-2' }} cm</p>
+    </ion-text>
+
+    <!-- Mensaje de validación -->
+    <ion-text color="danger" *ngIf="mensajeError !== null">
+      <p>{{ mensajeError }}</p>
+    </ion-text>
+  </ion-card-content>
+</ion-card>

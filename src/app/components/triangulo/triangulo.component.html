@@ -1,0 +1,77 @@
+<!-- Card 1: información de la figura -->
+<ion-card class="figura-card">
+  <ion-card-header>
+    <ion-card-title>Triángulo</ion-card-title>
+
+    <ion-text color="medium">
+      <p class="subtitulo">Perímetro</p>
+    </ion-text>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>
+      El perímetro de un triángulo es la suma de las longitudes de sus tres lados. En otras palabras, es la medida total
+      del contorno o borde del triángulo.
+    </p>
+
+    <div class="explicacion">
+      <strong>Donde:</strong>
+
+      <p>
+        <strong>P:</strong> perímetro
+        <br />
+        <strong>a:</strong> longitud del lado A
+        <br />
+        <strong>b:</strong> longitud del lado B
+        <br />
+        <strong>c:</strong> longitud del lado C
+      </p>
+    </div>
+
+    <ion-img src="assets/img/triangulo.png" alt="Diagrama de un triángulo escaleno con sus tres lados"> </ion-img>
+
+    <p class="formula">P = a + b + c</p>
+  </ion-card-content>
+</ion-card>
+
+<!-- Card 2: calculadora -->
+<ion-card class="calculadora-card">
+  <ion-card-header>
+    <ion-card-title>Calcular perímetro</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <!-- Lado A -->
+    <ion-item class="campo-calculo" lines="none">
+      <ion-label position="stacked">Lado A (cm)</ion-label>
+
+      <ion-input type="number" [(ngModel)]="ladoA" min="0" placeholder="Ingresa el lado A"> </ion-input>
+    </ion-item>
+
+    <!-- Lado B -->
+    <ion-item class="campo-calculo" lines="none">
+      <ion-label position="stacked">Lado B (cm)</ion-label>
+
+      <ion-input type="number" [(ngModel)]="ladoB" min="0" placeholder="Ingresa el lado B"> </ion-input>
+    </ion-item>
+
+    <!-- Lado C -->
+    <ion-item class="campo-calculo" lines="none">
+      <ion-label position="stacked">Lado C (cm)</ion-label>
+
+      <ion-input type="number" [(ngModel)]="ladoC" min="0" placeholder="Ingresa el lado C"> </ion-input>
+    </ion-item>
+
+    <ion-button class="boton-calcular" expand="block" (click)="calcularPerimetro()"> Calcular el perímetro </ion-button>
+
+    <!-- Resultado -->
+    <ion-text color="success" *ngIf="resultado !== null">
+      <p class="resultado">El perímetro es {{ resultado | number: '1.2-2' }} cm</p>
+    </ion-text>
+
+    <!-- Mensaje de validación -->
+    <ion-text color="danger" *ngIf="mensajeError !== null">
+      <p>{{ mensajeError }}</p>
+    </ion-text>
+  </ion-card-content>
+</ion-card>

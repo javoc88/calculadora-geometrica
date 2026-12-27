@@ -1,27 +1,40 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.home-content {
+  --background: #eeeeee;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.home-container {
+  width: 100%;
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 0 12px;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
+.selector-card {
+  margin: 0 0 16px;
+  border-radius: 5px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
-#container a {
-  text-decoration: none;
+.selector-card ion-card-content {
+  padding: 8px 12px;
+}
+
+.selector-card ion-item {
+  --background: transparent;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --min-height: 48px;
+}
+
+.selector-card ion-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #222222;
+}
+
+.selector-card ion-select {
+  max-width: 65%;
+  font-size: 14px;
+  color: #555555;
 }

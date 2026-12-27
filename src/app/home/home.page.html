@@ -1,21 +1,53 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Blank </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="home-content">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="home-container">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
+    <!-- Selector de figura geométrica -->
+    <ion-card class="selector-card">
+
+      <ion-card-content>
+
+        <ion-item lines="none">
+
+          <ion-label>
+            Figura Geométrica
+          </ion-label>
+
+          <ion-select
+            [(ngModel)]="figuraSeleccionada"
+            placeholder="Escoja una figura geométrica"
+            interface="alert"
+            [interfaceOptions]="{
+              header: 'Figura Geométrica',
+              cssClass: 'selector-figura-alert'
+            }">
+
+            <ion-select-option value="circulo">
+              Círculo
+            </ion-select-option>
+
+            <ion-select-option value="triangulo">
+              Triángulo
+            </ion-select-option>
+
+          </ion-select>
+
+        </ion-item>
+
+      </ion-card-content>
+
+    </ion-card>
+
+    <!-- Componente del círculo -->
+    <app-circulo
+      *ngIf="figuraSeleccionada === 'circulo'">
+    </app-circulo>
+
+    <!-- Componente del triángulo -->
+    <app-triangulo
+      *ngIf="figuraSeleccionada === 'triangulo'">
+    </app-triangulo>
+
   </div>
+
 </ion-content>
